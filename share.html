@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拼图成绩分享</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="share-page">
+    <div class="container">
+        <div class="share-info">
+            <h1>🧩 拼图成绩分享</h1>
+            <img id="shareImage" class="share-image" crossorigin="anonymous">
+            <div class="share-details" id="shareDetails">
+            </div>
+            <div class="back-button">
+                <button class="btn btn-primary" onclick="window.location.href='/'">🏠 返回首页</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadShareData() {
+            const path = window.location.pathname;
+            const shareId = path.split('/').pop();
+            
+            if (!shareId || shareId === 'share.html') {
+                document.querySelector('.share-info').innerHTML = `
+                    <h1>无效的分享链接</h1>
+                    <p style="color: #64748b; margin: 20px 0;">该分享链接不存在或已过期</p>
+                    <button class="btn btn-primary" onclick="window.location.href='/'">返回首页</button>
+                `;
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/share/${shareId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const minutes = Math.floor(data.data.time / 60);
+                    const seconds = data.data.time % 60;
+                    const timeStr = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                    
+                    document.getElementById('shareImage').src = data.data.imageUrl;
+                    document.getElementById('shareDetails').innerHTML = `
+                        <div class="detail-row">
+                            <span class="detail-label">完成时间</span>
+                            <span class="detail-value" style="color: #10b981;">${timeStr}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">难度</span>
+                            <span class="detail-value">${data.data.difficulty}×${data.data.difficulty}</span>
+                        </div>
+                    `;
+                } else {
+                    throw new Error('Share not found');
+                }
+            } catch (e) {
+                document.querySelector('.share-info').innerHTML = `
+                    <h1>无效的分享链接</h1>
+                    <p style="color: #64748b; margin: 20px 0;">该分享链接不存在或已过期</p>
+                    <button class="btn btn-primary" onclick="window.location.href='/'">返回首页</button>
+                `;
+            }
+        }
+        
+        loadShareData();
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线拼图游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧩 在线拼图游戏</h1>
+            <p class="subtitle">上传图片，挑战自我！</p>
+        </header>
+
+        <div class="setup-section" id="setupSection">
+            <div class="input-group">
+                <label for="imageUrl">图片URL：</label>
+                <input type="url" id="imageUrl" placeholder="请输入图片链接..." 
+                       value="https://picsum.photos/400/400">
+            </div>
+            
+            <div class="input-group">
+                <label for="difficulty">难度选择：</label>
+                <select id="difficulty">
+                    <option value="4">4×4 - 简单</option>
+                    <option value="5">5×5</option>
+                    <option value="6">6×6 - 中等</option>
+                    <option value="7">7×7</option>
+                    <option value="8">8×8 - 困难</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" id="generateBtn">🎨 生成拼图</button>
+                <button class="btn btn-secondary" id="loadBtn">📂 继续上次游戏</button>
+            </div>
+        </div>
+
+        <div class="game-section" id="gameSection" style="display: none;">
+            <div class="game-header">
+                <div class="timer">
+                    <span class="timer-label">⏱️ 用时：</span>
+                    <span class="timer-value" id="timer">00:00</span>
+                </div>
+                <div class="mode-badge" id="modeBadge" style="display: none;">⚡ 挑战模式 (3分钟)</div>
+            </div>
+
+            <div class="puzzle-container" id="puzzleContainer">
+                <canvas id="puzzleCanvas"></canvas>
+            </div>
+
+            <div class="preview-container">
+                <p class="preview-label">原图预览：</p>
+                <img id="previewImage" class="preview-image" crossorigin="anonymous">
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-success" id="shuffleBtn">🔀 打乱拼图</button>
+                <button class="btn btn-warning" id="challengeBtn">⚡ 挑战模式</button>
+                <button class="btn btn-info" id="saveBtn">💾 保存进度</button>
+                <button class="btn btn-danger" id="resetBtn">🔄 重新开始</button>
+            </div>
+        </div>
+
+        <div class="leaderboard-section">
+            <h2>🏆 排行榜</h2>
+            <div class="leaderboard-controls">
+                <select id="leaderboardDifficulty">
+                    <option value="4">4×4</option>
+                    <option value="5">5×5</option>
+                    <option value="6">6×6</option>
+                    <option value="7">7×7</option>
+                    <option value="8">8×8</option>
+                </select>
+                <button class="btn btn-small" id="refreshLeaderboard">刷新</button>
+            </div>
+            <div class="leaderboard-table" id="leaderboardTable">
+                <p class="empty-text">暂无记录</p>
+            </div>
+        </div>
+
+        <div class="modal" id="completeModal" style="display: none;">
+            <div class="modal-content">
+                <h2>🎉 恭喜完成！</h2>
+                <p class="complete-time">用时：<span id="completeTime"></span></p>
+                <p class="complete-rank" id="completeRank" style="display: none;">排名：第 <span></span> 名</p>
+                <div class="modal-buttons">
+                    <button class="btn btn-primary" id="shareBtn">🔗 分享成绩</button>
+                    <button class="btn btn-secondary" id="playAgainBtn">🎮 再玩一次</button>
+                </div>
+                <div class="share-link" id="shareLink" style="display: none;">
+                    <p>分享链接：</p>
+                    <input type="text" readonly id="shareUrl">
+                    <button class="btn btn-small" id="copyBtn">复制</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="failModal" style="display: none;">
+            <div class="modal-content">
+                <h2>⏰ 时间到！</h2>
+                <p>很遗憾，挑战模式时间用完了</p>
+                <div class="modal-buttons">
+                    <button class="btn btn-primary" id="retryBtn">🔄 重新挑战</button>
+                    <button class="btn btn-secondary" id="backBtn">🏠 返回首页</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
